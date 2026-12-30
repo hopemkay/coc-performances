@@ -174,8 +174,8 @@
     .header-sub { font-size: 0.75rem; }
   }
   @media (max-width: 350px) { .stat-label { font-size: 0.62rem; } }
-  /* Short screens, such as a laptop at 200% zoom: open filters scroll away instead of covering the results */
-  @media (max-width: 700px) and (max-height: 600px) {
+  /* On phones, open filters scroll away instead of covering the results and the "no results" tips */
+  @media (max-width: 700px) {
     .search-bar.filters-open { position: static; }
   }
 </style>
@@ -367,7 +367,10 @@ function setView(v) {
 // Months, years, and seasons are matched against the concert date.
 const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
 const ORDINALS = {first:'1',second:'2',third:'3',fourth:'4',fifth:'5',sixth:'6',seventh:'7',eighth:'8',ninth:'9'};
-const FILLER = ['a','an','the','of','at','in','on','and','by','with','from','for','concerts','performances'];
+const FILLER = ['a','an','the','of','at','in','on','and','by','with','from','for','concert','concerts','performance','performances','season','seasons'];
+// Leading words that pick a single concert by date rather than filtering
+const PICK_FIRST = {first:1, earliest:1, oldest:1};
+const PICK_LAST = {last:1, latest:1, newest:1, recent:1};
 
 function toWords(v) {
   return (v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -389,6 +392,8 @@ ALL_CONCERTS.forEach(function(c) {
   c.soloistSet.forEach(function(v){ c.searchFields.push({type:'soloist', words:toWords(v)}); });
   c.works.forEach(function(w){ c.searchFields.push({type:'work', words:toWords((w.composer||'') + ' ' + w.title)}); });
   c.searchFields.push({type:'venue', words:toWords([c.location, c.city, c.state, c.country].filter(Boolean).join(' '))});
+  // "holiday" should match the Holiday concerts via the data's project label, not only titles
+  if (/HOLIDAY/i.test(c.project || '')) c.searchFields.push({type:'project', words:['holiday']});
   const d = c.date.split('-');
   c.year = +d[0]; c.month = +d[1]; c.day = +d[2];
   c.seasonStart = +c.season.slice(0,4);
@@ -407,7 +412,12 @@ function parseQuery(raw) {
     q.dates.push({season:+a}); return ' ';
   });
   const tokens = toWords(text);
-  for (let i = 0; i < tokens.length; i++) {
+  // A leading "first" / "last" / "latest" picks one concert by date instead of filtering
+  let pick = null, start = 0;
+  if (tokens[0] === 'most' && tokens[1] === 'recent') { pick = 'last'; start = 2; }
+  else if (PICK_FIRST[tokens[0]]) { pick = 'first'; start = 1; }
+  else if (PICK_LAST[tokens[0]]) { pick = 'last'; start = 1; }
+  for (let i = start; i < tokens.length; i++) {
     const w = tokens[i], mo = monthNumber(w);
     if (mo) {
       const next = /^(\d{1,2})$/.exec(tokens[i+1] || '');
@@ -420,12 +430,13 @@ function parseQuery(raw) {
     }
   }
   const useful = q.words.filter(function(w){ return FILLER.indexOf(w.text) === -1; });
-  if (useful.length || q.dates.length) q.words = useful;
+  if (useful.length || q.dates.length || pick) q.words = useful;
   // Only date words typed ("december 2023"): look at the date, not at titles with "December" in them
   if (q.words.every(function(w){ return w.month; })) {
     q.words.forEach(function(w){ q.dates.push({month:w.month}); });
     q.words = [];
   }
+  q.pick = pick;
   return q;
 }
 
@@ -440,7 +451,10 @@ function fieldHas(field, w) {
   return field.words.some(function(f) {
     if (w.number && f === w.number) return true;
     // numbers must match exactly, so 9 does not find 91
-    return /^\d+$/.test(w.text) ? f === w.text : f.indexOf(w.text) === 0;
+    if (/^\d+$/.test(w.text)) return f === w.text;
+    if (f.indexOf(w.text) === 0) return true;
+    // a possessive typed without the apostrophe: "mozarts" matches "mozart"
+    return w.text.length > 3 && w.text.charAt(w.text.length - 1) === 's' && f === w.text.slice(0, -1);
   });
 }
 
@@ -493,9 +507,15 @@ function searchConcerts(raw) {
     if (n !== Infinity) found.push({c:c, n:n});
   });
   const best = Math.min.apply(null, found.map(function(f){ return f.n; }).concat(Infinity));
-  return new Set(found.filter(function(f) {
+  let matched = found.filter(function(f) {
     return f.n <= Math.max(best, 1) && q.dates.every(function(d){ return dateMatches(f.c, d); });
-  }).map(function(f){ return f.c; }));
+  }).map(function(f){ return f.c; });
+  // "first" / "last" keep only the earliest or most recent of the matches
+  if (q.pick && matched.length) {
+    matched = matched.slice().sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    matched = [q.pick === 'last' ? matched[0] : matched[matched.length - 1]];
+  }
+  return new Set(matched);
 }
 
 // The span of the data, worked out from the concerts themselves
