@@ -69,28 +69,41 @@
   .btn-csv { padding: 0.3rem 0.7rem; background: transparent; border: 1.5px solid var(--teal-dark); border-radius: 4px; font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: var(--teal-dark); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
   .btn-csv:hover { background: var(--teal); border-color: var(--teal); color: var(--ink); }
 
-  #results-container.list-view .concert-card { border-bottom: 1px solid var(--border); padding: 1.25rem 1.5rem; transition: background 0.15s; }
-  #results-container.list-view .concert-card:hover { background: var(--cream); }
-  /* Top row: date badge | conductor | season, single aligned baseline */
-  .card-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.55rem; flex-wrap: wrap; }
-  .concert-date-badge { background: var(--teal); color: var(--ink); font-size: 0.72rem; font-weight: 600; padding: 0.28rem 0.6rem; border-radius: 3px; white-space: nowrap; flex-shrink: 0; }
-  .concert-conductor { font-size: 0.98rem; font-weight: 600; color: var(--ink); }
-  .season-tag { font-size: 0.7rem; background: var(--magenta-light); color: var(--magenta); padding: 0.18rem 0.55rem; border-radius: 3px; margin-left: auto; font-weight: 600; white-space: nowrap; }
-  /* Meta row: venue / time / soloists, divided from works */
-  .concert-meta { font-size: 0.8rem; color: var(--muted); display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; padding-bottom: 0.7rem; margin-bottom: 0.7rem; border-bottom: 1px solid var(--border); }
-  /* Works: uniform grid, title in dark orange is the focal point */
-  .works-grid { display: grid; gap: 0.35rem; }
-  .work-row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 1rem; }
-  .work-title-text { font-size: 1.3rem; font-weight: 700; color: var(--orange); line-height: 1.15; }
-  .work-composer { color: var(--muted); font-weight: 500; font-size: 0.85rem; text-align: right; white-space: nowrap; }
+  /* ===== Detailed cards: date rail + piece-led, one teal accent ===== */
+  #results-container.list-view { padding: 1rem 1.5rem; }
+  #results-container.list-view .concert-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 1px 2px rgba(15,14,14,0.05); display: grid; grid-template-columns: 84px 1fr; gap: 1.15rem; padding: 1.1rem 1.3rem; margin-bottom: 0.7rem; }
+  .date-rail { text-align: center; border-right: 2px solid var(--teal); padding-right: 0.5rem; }
+  .date-rail .dr-mo { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .date-rail .dr-day { font-size: 1.65rem; font-weight: 700; line-height: 1; color: var(--ink); }
+  .date-rail .dr-yr { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.4rem; }
+  .season-tag { display: inline-block; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.03em; color: var(--teal-dark); border: 1px solid rgba(26,107,117,0.45); border-radius: 999px; padding: 0.08rem 0.45rem; white-space: nowrap; }
+  .date-eyebrow { display: none; margin-bottom: 0.5rem; font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+  .date-eyebrow .season-tag { margin-left: 0.4rem; }
+  .works { margin-bottom: 0.7rem; }
+  .work { padding: 0.12rem 0.45rem; margin: 0 -0.45rem; border-radius: 6px; }
+  .work + .work { margin-top: 0.3rem; }
+  .work-title-text { font-size: 1.3rem; font-weight: 700; color: var(--teal-dark); line-height: 1.18; }
+  .work-composer { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+  /* dense program for long concerts (more than 6 pieces) */
+  .works-dense { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1.75rem; margin-bottom: 0.7rem; }
+  .dwork { font-size: 0.95rem; line-height: 1.3; padding: 0.12rem 0.45rem; margin: 0 -0.45rem; border-radius: 6px; }
+  .dwork .dp { color: var(--teal-dark); font-weight: 600; }
+  .dwork .dc { color: var(--muted); font-size: 0.8rem; }
+  /* search-match highlight */
+  .work.hit, .dwork.hit { background: rgba(63,185,200,0.18); box-shadow: inset 2px 0 0 var(--teal); }
+  .concert-meta { font-size: 0.84rem; color: var(--muted); line-height: 1.55; }
+  .concert-meta > div { margin-top: 0.08rem; }
+  .concert-meta .who { color: var(--ink); font-weight: 600; font-size: 0.95rem; }
 
-  #results-container.compact-view { padding: 0.5rem 1.5rem; }
-  #results-container.compact-view .concert-card { border-bottom: 1px solid var(--border); padding: 0.5rem 0; display: grid; grid-template-columns: 130px 1fr 180px; gap: 0.75rem; align-items: center; font-size: 0.83rem; transition: background 0.15s; }
-  #results-container.compact-view .concert-card:hover { background: var(--cream); padding-left: 0.5rem; }
-  #results-container.compact-view .concert-date-badge { font-size: 0.72rem; }
-  #results-container.compact-view .works-summary { color: var(--ink); }
-  #results-container.compact-view .conductor-compact { color: var(--muted); font-size: 0.78rem; text-align: right; }
-  #results-container.compact-view .card-top, #results-container.compact-view .concert-meta, #results-container.compact-view .works-grid { display: none; }
+  /* ===== Compact: dense rows in one surface ===== */
+  #results-container.compact-view { padding: 1rem 1.5rem; }
+  .compact-wrap { background: var(--white); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .crow { display: grid; grid-template-columns: 110px 1fr 150px; gap: 1rem; align-items: baseline; padding: 0.6rem 1rem; border-bottom: 1px solid var(--cream); }
+  .crow:last-child { border-bottom: none; }
+  .cdate { font-size: 0.78rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .cpieces { font-size: 0.95rem; color: var(--teal-dark); font-weight: 600; line-height: 1.3; }
+  .cpieces .more { color: var(--muted); font-weight: 400; font-style: italic; font-size: 0.82rem; }
+  .ccond { font-size: 0.8rem; color: var(--muted); text-align: right; }
 
   .empty-state { text-align: center; padding: 5rem 2rem; color: var(--muted); }
   .empty-state p { color: var(--ink); font-size: 1.05rem; font-weight: 500; overflow-wrap: anywhere; }
@@ -149,20 +162,17 @@
     .view-btn { font-size: 0.82rem; padding: 0.35rem 0.7rem; }
     .btn-csv { font-size: 0.82rem; padding: 0.35rem 0.7rem; }
 
-    /* Concert cards */
-    .card-top { row-gap: 0.3rem; }
-    .concert-date-badge { font-size: 0.78rem; padding: 0.28rem 0.6rem; }
-    .concert-conductor { font-size: 1.05rem; }
-    .season-tag { margin-left: 0; }
-    .concert-meta { font-size: 0.85rem; gap: 0.5rem 1rem; }
-    .work-row { grid-template-columns: 1fr; gap: 0.05rem; }
+    /* Concert cards: rail collapses to an eyebrow date line */
+    #results-container.list-view .concert-card { grid-template-columns: 1fr; gap: 0; padding: 1rem 1.1rem; }
+    .date-rail { display: none; }
+    .date-eyebrow { display: block; }
     .work-title-text { font-size: 1.25rem; }
-    .work-composer { font-size: 0.85rem; text-align: left; }
-    .season-tag { font-size: 0.72rem; }
+    .works-dense { grid-template-columns: 1fr; }
+    .concert-meta { font-size: 0.85rem; }
 
-    /* Compact view */
-    #results-container.compact-view .concert-card { grid-template-columns: 110px 1fr; font-size: 0.88rem; }
-    #results-container.compact-view .conductor-compact { display: none; }
+    /* Compact view: two columns, conductor drops */
+    .crow { grid-template-columns: 90px 1fr; }
+    .ccond { display: none; }
 
     /* Pagination */
     .page-btn { font-size: 0.85rem; padding: 0.5rem 0.9rem; }
@@ -572,6 +582,26 @@ function applyFilters() {
   renderPage();
 }
 
+// ---- Display helpers for the card layout ----
+const MONTH_ABBR = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DENSE_THRESHOLD = 6; // more than this many pieces uses the dense program layout
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+// strip performance-forces notes like "(orchestra and chorus)"; keep real notes like "(arr. ...)"
+function cleanTitle(t){ return String(t||'').replace(/\s*\(([^)]*)\)/g, function(m, inner){
+  return /orchestra|chorus|audience|sing\s*-?\s*a\s*-?\s*long/i.test(inner) ? '' : m; }).trim(); }
+// words the current search typed (reuses the search engine's parser)
+function activeQueryWords(){
+  const t = document.getElementById('search-text').value.trim();
+  if (!t) return [];
+  return parseQuery(t).words || [];
+}
+// a work is a "hit" when its composer+title satisfies every typed word
+function workIsHit(w, words){
+  if (!words.length) return false;
+  const field = { words: toWords((w.composer||'') + ' ' + cleanTitle(w.title)) };
+  return words.every(function(q){ return fieldHas(field, q); });
+}
+
 function renderPage() {
   const container = document.getElementById('results-container');
   const total = sortedConcerts.length;
@@ -598,39 +628,59 @@ function renderPage() {
     return;
   }
 
+  const hitWords = activeQueryWords();
+
   if (currentView === 'compact') {
-    container.innerHTML = slice.map(function(c) {
-      const works = c.works.slice(0,3).map(function(w){
-        return (w.composer ? w.composer.split(',')[0]+': ' : '') + w.title;
-      }).join(' &bull; ') + (c.works.length > 3 ? ' <em>+' + (c.works.length-3) + ' more</em>' : '');
-      return '<div class="concert-card">' +
-        '<span class="concert-date-badge">' + (c.dateDisplay||c.date) + '</span>' +
-        '<span class="works-summary">' + (works || '<em>Program not listed</em>') + '</span>' +
-        '<span class="conductor-compact">' + c.conductors.join(' / ') + '</span>' +
+    container.innerHTML = '<div class="compact-wrap">' + slice.map(function(c) {
+      const works = c.works.slice(0,2).map(function(w){
+        return esc((w.composer ? w.composer.split(',')[0]+': ' : '') + cleanTitle(w.title));
+      }).join(', ') + (c.works.length > 2 ? ' <span class="more">+' + (c.works.length-2) + ' more</span>' : '');
+      return '<div class="crow">' +
+        '<span class="cdate">' + esc(c.dateDisplay||c.date) + '</span>' +
+        '<span class="cpieces">' + (works || '<em>Program not listed</em>') + '</span>' +
+        '<span class="ccond">' + esc(c.conductors.join(' / ')) + '</span>' +
         '</div>';
-    }).join('');
+    }).join('') + '</div>';
   } else {
     container.innerHTML = slice.map(function(c) {
       const venue = [c.location, c.city, c.state].filter(Boolean).join(', ');
       const soloists = [...c.soloistSet].join(', ');
       const conductorDisplay = c.conductors.join(' / ');
-      const worksHtml = c.works.length
-        ? c.works.map(function(w){
-            return '<div class="work-row"><span class="work-title-text">' + w.title + '</span>' + (w.composer ? '<span class="work-composer">' + w.composer + '</span>' : '') + '</div>';
-          }).join('')
-        : '<div class="work-row"><span class="work-title-text" style="color:var(--muted);font-style:italic;font-weight:400;font-size:1rem">Program details not listed</span></div>';
+      const season = c.season ? '<span class="season-tag">' + esc(c.season) + '</span>' : '';
+
+      let worksHtml;
+      if (!c.works.length) {
+        worksHtml = '<div class="works"><div class="work"><span class="work-title-text" style="color:var(--muted);font-style:italic;font-weight:400;font-size:1rem">Program details not listed</span></div></div>';
+      } else if (c.works.length > DENSE_THRESHOLD) {
+        worksHtml = '<div class="works-dense">' + c.works.map(function(w){
+          return '<div class="dwork' + (workIsHit(w, hitWords) ? ' hit' : '') + '">' +
+            '<span class="dp">' + esc(cleanTitle(w.title)) + '</span>' +
+            (w.composer ? ' <span class="dc">' + esc(w.composer) + '</span>' : '') + '</div>';
+        }).join('') + '</div>';
+      } else {
+        worksHtml = '<div class="works">' + c.works.map(function(w){
+          return '<div class="work' + (workIsHit(w, hitWords) ? ' hit' : '') + '">' +
+            '<div class="work-title-text">' + esc(cleanTitle(w.title)) + '</div>' +
+            (w.composer ? '<div class="work-composer">' + esc(w.composer) + '</div>' : '') + '</div>';
+        }).join('') + '</div>';
+      }
+
       return '<div class="concert-card">' +
-        '<div class="card-top">' +
-          '<span class="concert-date-badge">' + (c.dateDisplay||c.date) + '</span>' +
-          '<span class="concert-conductor">' + (conductorDisplay||'Unknown Conductor') + '</span>' +
-          '<span class="season-tag">' + c.season + '</span>' +
+        '<div class="date-rail">' +
+          '<div class="dr-mo">' + (c.month ? MONTH_ABBR[c.month-1] : '') + '</div>' +
+          '<div class="dr-day">' + (c.day || '') + '</div>' +
+          '<div class="dr-yr">' + (c.year || '') + '</div>' +
+          season +
         '</div>' +
-        '<div class="concert-meta">' +
-          '<span>&#127963; ' + (venue||'Venue unknown') + '</span>' +
-          (c.startTime ? '<span>&#128336; ' + c.startTime + '</span>' : '') +
-          (soloists ? '<span>&#127908; ' + soloists + '</span>' : '') +
+        '<div>' +
+          '<div class="date-eyebrow">' + esc(c.dateDisplay||c.date) + season + '</div>' +
+          worksHtml +
+          '<div class="concert-meta">' +
+            '<div class="who">' + esc(conductorDisplay||'Unknown Conductor') + '</div>' +
+            '<div>&#127963; ' + esc(venue||'Venue unknown') + (c.startTime ? ' &nbsp;&middot;&nbsp; ' + esc(c.startTime) : '') + '</div>' +
+            (soloists ? '<div>&#127908; ' + esc(soloists) + '</div>' : '') +
+          '</div>' +
         '</div>' +
-        '<div class="works-grid">' + worksHtml + '</div>' +
         '</div>';
     }).join('');
   }
