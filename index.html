@@ -77,8 +77,8 @@
   .browse-all button { background: none; border: none; color: var(--teal-dark); font-size: 0.95rem; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-family: 'DM Sans', sans-serif; }
   .browse-all button:hover { color: var(--teal); }
   /* count line above results */
-  .count-line { padding: 0.9rem 1.5rem 0.2rem; font-size: 0.92rem; color: var(--ink); }
-  .count-line span { color: var(--muted); }
+  .count-line { font-size: 0.9rem; color: var(--ink); white-space: nowrap; flex: 0 0 auto; }
+  .count-line .cl-of, .count-line .cl-unit, .count-line .cl-lead { color: var(--muted); }
   /* Messiah complete-only note */
   .messiah-note { margin: 0.2rem 1.5rem 0; padding: 0.6rem 0.85rem; background: var(--teal-light); border: 1px solid rgba(26,107,117,0.3); border-radius: 8px; font-size: 0.86rem; color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
   .messiah-btn { font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600; color: var(--white); background: var(--teal-dark); border: none; border-radius: 6px; padding: 0.35rem 0.75rem; cursor: pointer; white-space: nowrap; }
@@ -141,8 +141,8 @@
   .v-body { padding: 0.6rem 1.5rem 1.5rem; }
   .v-body > .tour-group:first-child { margin-top: 0.6rem; }
   /* a clickable work title inside a feature card */
-  .work-link { cursor: pointer; text-decoration: underline; text-decoration-color: rgba(26,107,117,0.35); text-underline-offset: 3px; transition: text-decoration-color 0.15s; }
-  .work-link:hover { text-decoration-color: var(--teal); }
+  .work-link { cursor: pointer; transition: color 0.15s; }
+  .work-link:hover { color: var(--teal); }
   .work-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 3px; }
 
   /* ---- Chorus directors timeline ---- */
@@ -154,8 +154,8 @@
   .dir.founder .dir-dot { background: var(--teal); }
   .dir-body { min-width: 0; }
   .dir-years { font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-  .dir-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--teal-dark); background: none; border: none; padding: 0.1rem 0; cursor: pointer; text-align: left; line-height: 1.2; text-decoration: underline; text-decoration-color: rgba(26,107,117,0.3); text-underline-offset: 3px; }
-  .dir-name:hover { color: var(--teal); text-decoration-color: var(--teal); }
+  .dir-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--teal-dark); background: none; border: none; padding: 0.1rem 0; cursor: pointer; text-align: left; line-height: 1.2; transition: color 0.15s; }
+  .dir-name:hover { color: var(--teal); }
   .dir-name:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
   .dir-note { font-size: 0.86rem; color: var(--muted); margin-top: 0.15rem; }
 
@@ -171,7 +171,7 @@
     .dir-tl { padding: 1rem 1rem 1.5rem; }
   }
 
-  .results-meta { padding: 0.85rem 1.5rem; font-size: 0.8rem; color: var(--muted); border-bottom: 1px solid var(--border); background: var(--paper); display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .results-meta { padding: 0.7rem 1.5rem; font-size: 0.8rem; color: var(--muted); border-bottom: 1px solid var(--border); background: var(--paper); display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: nowrap; }
   .results-meta strong { color: var(--ink); }
   .meta-controls { margin-left: auto; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
   .meta-label { font-size: 0.78rem; color: var(--muted); }
@@ -279,18 +279,21 @@
     .search-bar select { width: 100%; min-width: unset; }
     .btn-clear { width: 100%; text-align: center; }
 
-    /* Results meta */
-    .results-meta { padding: 0.75rem 1rem; font-size: 0.85rem; }
-    .meta-controls { margin-left: 0; width: 100%; gap: 0.5rem; }
-    .meta-select { font-size: 0.85rem; flex: 1 1 calc(50% - 0.25rem); min-width: 0; }
+    /* Results meta: keep count + controls on one line */
+    .results-meta { padding: 0.6rem 1rem; font-size: 0.8rem; gap: 0.4rem; }
+    .count-line { font-size: 0.8rem; }
+    .count-line .cl-lead, .count-line .cl-unit { display: none; } /* -> "1-30 of 61" */
+    .meta-controls { margin-left: auto; width: auto; gap: 0.3rem; flex-wrap: nowrap; min-width: 0; }
+    .meta-select { font-size: 0.78rem; min-width: 0; padding: 0.3rem 1.25rem 0.3rem 0.45rem; }
+    #sort-order { flex: 1 1 auto; }
+    #per-page { flex: 0 1 auto; }
     .view-toggle { flex: 0 0 auto; }
-    .view-btn { padding: 0.5rem 0.9rem; }
+    .view-btn { padding: 0.42rem 0.6rem; }
     .meta-pipe { display: none; }
-    .btn-csv { font-size: 0.85rem; padding: 0.4rem 0.9rem; }
+    .btn-csv { font-size: 0.78rem; padding: 0.3rem 0.55rem; flex: 0 0 auto; }
     .landing { padding: 1.5rem 1rem 1.8rem; }
     .landing-ask { font-size: 1.25rem; }
     .trow { grid-template-columns: 92px 1fr; }
-    .count-line { padding: 0.8rem 1rem 0.2rem; }
     .messiah-note { margin: 0.2rem 1rem 0; }
 
     /* Concert cards: rail collapses to an eyebrow date line */
@@ -359,6 +362,7 @@
 <div class="landing" id="landing"></div>
 <div id="results-area" style="display:none">
 <div class="results-meta">
+  <div class="count-line" id="count-line" role="status"></div>
   <div class="meta-controls">
     <select class="meta-select" id="sort-order" aria-label="Sort by" onchange="applySort()">
       <option value="date-desc">Date (newest first)</option>
@@ -383,7 +387,6 @@
     <button class="btn-csv" onclick="downloadCSV()">&#8595; CSV</button>
   </div>
 </div>
-<div class="count-line" id="count-line" role="status"></div>
 <div class="messiah-note" id="messiah-note" style="display:none"></div>
 <div id="results-container" class="list-view"></div>
 <div class="pagination" id="pagination"></div>
@@ -811,7 +814,9 @@ function setLandingMode(on){
 const QUICK_CHIPS = [
   { label: 'Last season', q: '2025-2026' },
   { label: 'Beethoven 9', q: 'Beethoven 9' },
-  { label: 'Messiah', q: 'Messiah' }
+  { label: 'Messiah', q: 'Messiah' },
+  { label: 'Carmina Burana', q: 'Carmina Burana' },
+  { label: 'Verdi Requiem', q: 'Verdi Requiem' }
 ];
 const SEARCH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>';
 const ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
@@ -1112,7 +1117,8 @@ function renderPage() {
 
   const from = total === 0 ? 0 : start + 1;
   document.getElementById('count-line').innerHTML =
-    'Showing <strong>' + from.toLocaleString() + '&ndash;' + end.toLocaleString() + '</strong> <span>of ' + total.toLocaleString() + ' concerts</span>';
+    '<span class="cl-lead">Showing </span><strong>' + from.toLocaleString() + '&ndash;' + end.toLocaleString() +
+    '</strong> <span class="cl-of">of ' + total.toLocaleString() + '</span><span class="cl-unit"> concerts</span>';
 
   document.getElementById('filter-count').textContent = total.toLocaleString() + (total === 1 ? ' concert' : ' concerts') + ' found';
 
@@ -1133,7 +1139,7 @@ function renderPage() {
   if (currentView === 'compact') {
     container.innerHTML = '<div class="compact-wrap">' + slice.map(compactRowHtml).join('') + '</div>';
   } else {
-    container.innerHTML = slice.map(detailedCardHtml).join('');
+    container.innerHTML = slice.map(function(c){ return detailedCardHtml(c); }).join('');
   }
   renderPagination(total);
 }
