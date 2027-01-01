@@ -30,6 +30,10 @@
   .header-ornament { color: var(--teal); font-size: 0.85rem; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 300; margin-bottom: 0.5rem; }
   header h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,4vw,3rem); font-weight: 400; line-height: 1.2; }
   header h1 em { color: var(--teal-light); font-style: italic; }
+  .home-link { position: relative; display: inline-block; cursor: pointer; border-radius: 6px; transition: opacity 0.15s; }
+  .home-link:hover { opacity: 0.85; }
+  .home-link:hover h1 em { text-decoration: underline; text-decoration-color: rgba(200,238,242,0.5); text-underline-offset: 4px; }
+  .home-link:focus-visible { outline: 2px solid var(--teal-light); outline-offset: 6px; }
   .header-sub { margin-top: 0.5rem; color: #888; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; }
   .anniversary-badge { display: inline-block; margin-top: 1.1rem; padding: 0.3rem 0.9rem; border: 1px solid rgba(63,185,200,0.5); background: rgba(63,185,200,0.12); color: var(--teal-light); border-radius: 999px; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
   .header-cover { margin-top: 0.7rem; color: #9a9188; font-size: 0.8rem; }
@@ -54,15 +58,18 @@
   .search-bar select:focus { outline: none; border-color: var(--teal); }
   .btn-clear { padding: 0.6rem 1rem; background: transparent; border: 1.5px solid var(--border); border-radius: 4px; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; color: var(--muted); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
   .btn-clear:hover { border-color: var(--ink); color: var(--ink); }
+  /* "Start over" shows only once the visitor has left the landing (nothing to reset there) */
+  #start-over { display: none; }
+  #search-bar.has-state #start-over { display: inline-block; }
 
   /* ===== Landing (default) state ===== */
   .landing { padding: 2rem 1.5rem 2.3rem; }
   .landing-ask { text-align: center; font-family: 'Playfair Display', serif; color: var(--ink); font-size: 1.5rem; }
   .landing-hint { text-align: center; font-size: 0.92rem; color: var(--muted); margin-top: 0.3rem; margin-bottom: 1.3rem; }
-  .landing-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; max-width: 680px; margin: 0 auto; }
+  .landing-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; max-width: 840px; margin: 0 auto; }
   /* clickable search chip: filled tint + magnifier icon */
-  .land-chip { font-family: 'DM Sans', sans-serif; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.92rem; font-weight: 500; color: var(--teal-dark); background: rgba(63,185,200,0.16); border: 1px solid rgba(26,107,117,0.3); border-radius: 8px; padding: 0.5rem 0.85rem; cursor: pointer; box-shadow: 0 1px 0 rgba(26,107,117,0.12); transition: background 0.15s; }
-  .land-chip svg { width: 14px; height: 14px; opacity: 0.85; }
+  .land-chip { font-family: 'DM Sans', sans-serif; display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.84rem; font-weight: 500; color: var(--teal-dark); background: rgba(63,185,200,0.16); border: 1px solid rgba(26,107,117,0.3); border-radius: 8px; padding: 0.45rem 0.7rem; cursor: pointer; box-shadow: 0 1px 0 rgba(26,107,117,0.12); transition: background 0.15s; white-space: nowrap; }
+  .land-chip svg { width: 13px; height: 13px; opacity: 0.85; }
   .land-chip:hover { background: rgba(63,185,200,0.3); }
   .land-chip:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   /* recently-performed teaser */
@@ -73,6 +80,10 @@
   .trow:last-child { border-bottom: none; }
   .trow .t-dt { font-size: 0.76rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
   .trow .t-pc { font-size: 0.93rem; color: var(--teal-dark); font-weight: 600; line-height: 1.3; }
+  .trow .t-link { font: inherit; color: inherit; background: none; border: none; padding: 0; margin: 0; text-align: left; cursor: pointer; transition: color 0.15s; }
+  .trow .t-link:hover { color: var(--teal); }
+  .trow .t-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 3px; }
+  .trow .t-plain { color: var(--muted); font-weight: 400; }
   .trow .more { color: var(--muted); font-weight: 400; font-style: italic; font-size: 0.82rem; }
   .browse-all { text-align: center; margin-top: 1.4rem; }
   .browse-all button { background: none; border: none; color: var(--teal-dark); font-size: 0.95rem; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-family: 'DM Sans', sans-serif; }
@@ -248,6 +259,10 @@
   .page-info { font-size: 0.82rem; color: var(--muted); }
 
   footer { text-align: center; padding: 2rem; font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--border); background: var(--cream); }
+  .data-note { display: inline-flex; align-items: center; gap: 0.55rem; max-width: 620px; margin: 0 auto 0.9rem; padding: 0.6rem 1rem; background: #f6e7c6; border: 1px solid #e0c074; border-radius: 8px; color: #6a4e12; font-size: 0.82rem; font-weight: 600; line-height: 1.35; text-align: left; }
+  .data-note-ic { font-size: 1.05rem; line-height: 1; flex: 0 0 auto; color: #b07d1e; }
+  .footer-meta { font-size: 0.75rem; color: var(--muted); }
+  .footer-copyright { font-size: 0.72rem; color: var(--muted); opacity: 0.8; margin-top: 0.35rem; }
 
   @media (max-width: 700px) {
     /* Dashboard - single row, all four cards fit */
@@ -332,8 +347,10 @@
 </head>
 <body>
 <header>
-  <div class="header-ornament">&#9835; Cleveland Orchestra Chorus</div>
-  <h1><em>Performance History</em></h1>
+  <div class="home-link" role="button" tabindex="0" aria-label="Back to the start" title="Back to the start" onclick="resetToStart()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();resetToStart();}">
+    <div class="header-ornament">&#9835; Cleveland Orchestra Chorus</div>
+    <h1><em>Performance History</em></h1>
+  </div>
   <div class="anniversary-badge">75th Season &middot; 1952&ndash;2027</div>
 </header>
 <div class="dashboard">
@@ -360,8 +377,8 @@
     <select id="filter-season" aria-label="Season" onchange="applyFilters()"><option value="">All Seasons</option></select>
     <select id="filter-conductor" aria-label="Conductor" onchange="applyFilters()"><option value="">All Conductors</option></select>
     <select id="filter-location" aria-label="Venue" onchange="applyFilters()"><option value="">All Venues</option></select>
-    <button class="btn-clear" onclick="clearFilters()">Reset</button>
   </div>
+  <button class="btn-clear" id="start-over" onclick="resetToStart()">Start over</button>
 </div>
 <div class="landing" id="landing"></div>
 <div id="results-area" style="display:none">
@@ -399,7 +416,11 @@
   <div class="feature-backbar"><button type="button" class="feature-back" onclick="resetToStart()">&larr; Back to start</button></div>
   <div id="feature-content"></div>
 </div>
-<footer>Cleveland Orchestra Chorus Performance History &middot; Founded 1952 &middot; Data through May 2026 with some concerts missing &middot; Data from the Choral Operations office</footer>
+<footer>
+  <div class="data-note"><span class="data-note-ic" aria-hidden="true">&#9888;</span><span>Data capture in progress: currently through May 2026, with some concerts still missing.</span></div>
+  <div class="footer-meta">Cleveland Orchestra Chorus Performance History &middot; Founded 1952 &middot; From the Choral Operations office</div>
+  <div class="footer-copyright">&copy; <span id="footer-year">2026</span> Cleveland Orchestra Chorus</div>
+</footer>
 <script>
 
 // UPDATING THE CONCERT LIST: replace only the RAW array on the next line, and keep the rest of this file.
@@ -464,6 +485,7 @@ const observer = new IntersectionObserver(function(entries) {
 window.addEventListener('DOMContentLoaded', function() {
   observer.observe(document.querySelector('.dashboard'));
   populateFilters();
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
   try { history.replaceState({ v:'landing' }, ''); } catch(e){}
   applyFilters();
 });
@@ -859,15 +881,16 @@ function setLandingMode(on){
   if (on) { const mn = document.getElementById('messiah-note'); mn.style.display = 'none'; mn.innerHTML = ''; }
   document.getElementById('landing').style.display = on ? '' : 'none';
   document.getElementById('results-area').style.display = on ? 'none' : '';
+  document.getElementById('search-bar').classList.toggle('has-state', !on); // show "Start over" only off the landing
 }
 
 // Quick-search chips: each types a real query into the box, just as the visitor could.
 const QUICK_CHIPS = [
-  { label: 'Last season', q: '2025-2026' },
-  { label: 'Beethoven 9', q: 'Beethoven 9' },
+  { label: 'Last season', season: true },   // resolves to the most recent season in the data
+  { label: 'Brahms Requiem', q: 'Brahms Requiem' },
   { label: 'Messiah', q: 'Messiah' },
-  { label: 'Carmina Burana', q: 'Carmina Burana' },
-  { label: 'Verdi Requiem', q: 'Verdi Requiem' }
+  { label: 'Carnegie Hall', q: 'Carnegie Hall' },
+  { label: 'Welser-Möst', q: 'Welser-Möst' }
 ];
 const SEARCH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>';
 const ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
@@ -884,7 +907,8 @@ function callout(view, icon, text, cta){
 
 function renderLanding(){
   const chips = QUICK_CHIPS.map(function(c){
-    return '<button type="button" class="land-chip" onclick="runExample(' + JSON.stringify(c.q).replace(/"/g,'&quot;') + ')">' + SEARCH_ICON + esc(c.label) + '</button>';
+    const q = c.season ? LATEST_SEASON : c.q; // "Last season" tracks the newest season in the data
+    return '<button type="button" class="land-chip" onclick="runExample(' + JSON.stringify(q).replace(/"/g,'&quot;') + ')">' + SEARCH_ICON + esc(c.label) + '</button>';
   }).join('');
 
   // "Did you know?" facts, each opening a dedicated feature screen
@@ -908,10 +932,16 @@ function renderLanding(){
   }
   const rows = recent.map(function(c){
     const w0 = c.works[0];
-    const piece = w0 ? ((w0.composer ? w0.composer.split(',')[0] + ': ' : '') + cleanTitle(w0.title)) : 'Program not listed';
     const more = c.works.length > 1 ? ' <span class="more">+' + (c.works.length-1) + ' more</span>' : '';
+    let pieceHtml;
+    if (w0) {
+      const label = (w0.composer ? w0.composer.split(',')[0] + ': ' : '') + cleanTitle(w0.title);
+      pieceHtml = '<button type="button" class="t-link" onclick="runExample(' + JSON.stringify(workQuery(w0)).replace(/"/g,'&quot;') + ')">' + esc(label) + '</button>' + more;
+    } else {
+      pieceHtml = '<span class="t-plain">Program not listed</span>';
+    }
     return '<div class="trow"><span class="t-dt">' + esc(abbrevDate(c)) + '</span>' +
-      '<span class="t-pc">' + esc(piece) + more + '</span></div>';
+      '<span class="t-pc">' + pieceHtml + '</span></div>';
   }).join('');
   document.getElementById('landing').innerHTML =
     '<div class="landing-ask">Where would you like to start?</div>' +
