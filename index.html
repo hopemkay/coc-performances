@@ -56,9 +56,9 @@
   /* "Start over": a neutral reset action (not teal), shown only once off the landing */
   #start-over { display: none; }
   #search-bar.has-state #start-over { display: inline-flex; align-items: center; gap: 0.35rem; }
-  #start-over { background: #ece2d6; border: 1.5px solid #c6baac; color: var(--ink); font-weight: 600; }
-  #start-over:hover { background: #e3d7c7; border-color: var(--muted); color: var(--ink); }
-  #start-over .so-ic { opacity: 0.85; flex: 0 0 auto; }
+  #start-over { background: var(--white); border: 1.5px solid #b4a797; color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(15,14,14,0.1); }
+  #start-over:hover { background: var(--white); border-color: var(--muted); box-shadow: 0 2px 5px rgba(15,14,14,0.14); color: var(--ink); }
+  #start-over .so-ic { opacity: 0.9; flex: 0 0 auto; }
 
   /* "Back to your … search" bar above results */
   .back-bar { padding: 0.75rem 1.5rem 0; }
@@ -1186,7 +1186,8 @@ function mostPerformedData(mode){
   return arr.sort(function(a,b){ return b.count - a.count; }).slice(0, 20);
 }
 
-let searchBack = []; // previous searches, powering the "Back to your … search" bar
+let searchBack = []; // [{q, label}] previous searches, powering the "Back to your … search" bar
+let curLabel = '';   // friendly label of the current search (what the back bar shows after drilling on)
 
 // go to a search: clear any feature/pinned view, show results, scroll to top
 function gotoSearch(q){
@@ -1197,27 +1198,32 @@ function gotoSearch(q){
   window.scrollTo(0, 0);
 }
 // a fresh search (quick chip, recently-performed title, director name): starts a clean trail
-function runExample(q){ searchBack = []; gotoSearch(q); }
-// tapping a work title inside results: remember the search we came from, then go to the piece
-function drillToPiece(q){
+function runExample(q){ searchBack = []; curLabel = q; gotoSearch(q); }
+// tapping a work title inside results: remember the search we came from (with a friendly name), then go to the piece
+function drillToPiece(q, label){
   const cur = document.getElementById('search-text').value.trim();
-  if (cur) searchBack.push(cur);
+  if (cur) searchBack.push({ q: cur, label: curLabel || cur });
+  curLabel = label || q;
   gotoSearch(q);
 }
 // the "Back to your … search" bar: step back one level
 function backToSearch(){
   if (!searchBack.length) return;
-  gotoSearch(searchBack.pop());
+  const prev = searchBack.pop();
+  curLabel = prev.label;
+  gotoSearch(prev.q);
 }
 // the little bar at the top of results, shown only after drilling into a piece
 function renderBackBar(){
   const el = document.getElementById('back-bar');
   if (!el) return;
-  if (searchBack.length && !featureView && !pieceView) {
-    const prev = searchBack[searchBack.length - 1];
+  const curBox = document.getElementById('search-text').value.trim();
+  const top = searchBack.length ? searchBack[searchBack.length - 1] : null;
+  // show only when there is somewhere to go back to that isn't the search we're already on
+  if (top && !featureView && !pieceView && top.q !== curBox) {
     el.innerHTML = '<button type="button" class="back-btn" onclick="backToSearch()">' +
       '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>' +
-      'Back to your &ldquo;' + esc(prev) + '&rdquo; search</button>';
+      'Back to your &ldquo;' + esc(top.label) + '&rdquo; search</button>';
     el.style.display = '';
   } else {
     el.style.display = 'none';
@@ -1344,7 +1350,9 @@ function detailedCardHtml(c, linkTitle) {
   function titleMarkup(w){
     const t = hl(cleanTitle(w.title));
     if (!linkTitle || !w.title) return t;
-    return '<button type="button" class="work-link" onclick="drillToPiece(' + JSON.stringify(workQuery(w)).replace(/"/g,'&quot;') + ')">' + t + '</button>';
+    const a = JSON.stringify(workQuery(w)).replace(/"/g,'&quot;');
+    const lbl = JSON.stringify(cleanTitle(w.title)).replace(/"/g,'&quot;');
+    return '<button type="button" class="work-link" onclick="drillToPiece(' + a + ',' + lbl + ')">' + t + '</button>';
   }
 
   let worksHtml;
@@ -1434,12 +1442,14 @@ function restoreNav(state){
     document.getElementById('filter-conductor').value = '';
     document.getElementById('filter-location').value = '';
     browseAll = false; featureView = null; pieceView = null; messiahOnly = false;
+    searchBack = []; curLabel = ''; // browser Back/Forward resets the in-app back trail
     if (state.v === 'feature') {
       featureView = state.f;
       if (state.f === 'most') mostScope = state.scope || 'concert';
       if (state.f === 'tour') tourFilter = state.tf || 'all';
     } else if (state.v === 'search') {
       document.getElementById('search-text').value = state.q || '';
+      curLabel = state.q || '';
     } else if (state.v === 'browse') {
       browseAll = true;
     } else if (state.v === 'piece') {
@@ -1457,7 +1467,7 @@ window.addEventListener('popstate', function(e){ restoreNav(e.state); });
 // typing in the search box: keep one history entry per search so Back returns to the prior screen
 function onSearchType(){
   const q = document.getElementById('search-text').value;
-  searchBack = []; // typing a new search starts a clean trail
+  searchBack = []; curLabel = q.trim(); // typing a new search starts a clean trail
   if (q.trim()) {
     const cur = history.state;
     if (cur && cur.v === 'search') { try { history.replaceState({ v:'search', q:q }, ''); } catch(e){} }
